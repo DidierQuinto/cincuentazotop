@@ -1,10 +1,72 @@
+.root {
+    -fx-font-family: "Avenir";
+}
+
+.fondo {
+    -fx-background-color: #620000;
+}
+
+.label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.titulo {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+
+.suma {
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+
+.estado {
+    -fx-font-size: 18px;
+}
+.root {
+    -fx-font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", "Arial";
+}
+
 .fondo { -fx-background-color: #620000; }
 .label { -fx-text-fill: white; -fx-font-size: 14px; }
-.titulo { -fx-font-size: 48px; -fx-font-weight: bold; }
+.titulo { -fx-font-family: Georgia; -fx-font-size: 48px; -fx-font-weight: bold; }
 .suma { -fx-font-size: 48px; -fx-font-weight: bold; }
 .estado { -fx-font-size: 18px; }
 .list-cell .label, .dialog-pane .label { -fx-text-fill: black; }
 .toggle-button:selected { -fx-base: #facc15; }
+
+.menu-count {
+    -fx-background-color: black;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.menu-count:selected {
+    -fx-background-color: #333333;
+    -fx-text-fill: white;
+}
+
+.iniciar-juego {
+    -fx-background-color: black;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.iniciar-juego:hover {
+    -fx-background-color: #333333;
+}
+
+.volver-menu {
+    -fx-background-color: black;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.volver-menu:hover {
+    -fx-background-color: #333333;
+}
 
 /* Panel lateral del historial */
 .history-panel {

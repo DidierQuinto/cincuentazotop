@@ -17,7 +17,7 @@
     <top>
         <VBox spacing="12">
             <HBox alignment="CENTER_LEFT" spacing="12">
-                <Button text="Volver al menú" onAction="#alVolver"/>
+                <Button text="Volver al menú" onAction="#alVolver" styleClass="volver-menu"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Label text="Tiempo:"/>
                 <Label fx:id="etiquetaTiempo" text="00:00"/>
