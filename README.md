@@ -23,6 +23,6 @@ Juego de cartas contra 1, 2 o 3 jugadores máquina: gana el último que pueda ju
 | `excepciones` | Excepciones propias |
 
 ## Integrantes
-- Stey Alejandro Ospina Castañeda/2538735-3743
+- Stey Alejandro Ospina Castañeda / 202538735-3743
 - Nombre - código
 - Nombre - código
