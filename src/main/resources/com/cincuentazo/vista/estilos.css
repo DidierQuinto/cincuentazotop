@@ -1,0 +1,34 @@
+.fondo { -fx-background-color: #14532d; }
+.label { -fx-text-fill: white; -fx-font-size: 14px; }
+.titulo { -fx-font-size: 48px; -fx-font-weight: bold; }
+.suma { -fx-font-size: 48px; -fx-font-weight: bold; }
+.estado { -fx-font-size: 18px; }
+.list-cell .label, .dialog-pane .label { -fx-text-fill: black; }
+.toggle-button:selected { -fx-base: #facc15; }
+
+.carta {
+    -fx-min-width: 80px; -fx-min-height: 112px;
+    -fx-background-color: white; -fx-background-radius: 8;
+    -fx-border-color: #9ca3af; -fx-border-radius: 8; -fx-border-width: 2;
+    -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-alignment: center;
+}
+.carta:disabled { -fx-opacity: 1; }
+.roja { -fx-text-fill: #b91c1c; }
+.negra { -fx-text-fill: #111827; }
+.jugable { -fx-border-color: #facc15; -fx-border-width: 4; -fx-cursor: hand; }
+
+.reverso, .mazo {
+    -fx-background-color: #1e3a8a; -fx-background-radius: 8;
+    -fx-border-color: white; -fx-border-radius: 8; -fx-border-width: 2;
+}
+.reverso { -fx-min-width: 34px; -fx-min-height: 50px; }
+.mazo {
+    -fx-min-width: 80px; -fx-min-height: 112px;
+    -fx-text-fill: white; -fx-text-alignment: center; -fx-cursor: hand;
+}
+
+.panel-jugador {
+    -fx-alignment: center; -fx-padding: 8;
+    -fx-border-color: transparent; -fx-border-width: 2; -fx-border-radius: 8;
+}
+.en-turno { -fx-border-color: #facc15; }

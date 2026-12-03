@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.cincuentazo.controlador.MenuControlador"
+      alignment="CENTER" spacing="24" styleClass="fondo">
+    <fx:define>
+        <ToggleGroup fx:id="grupoMaquinas"/>
+    </fx:define>
+    <Label text="Cincuentazo" styleClass="titulo"/>
+    <Label text="Sé el último en pie sin pasar de 50"/>
+    <Label text="¿Contra cuántas máquinas quieres jugar?"/>
+    <HBox alignment="CENTER" spacing="12">
+        <ToggleButton text="1" toggleGroup="$grupoMaquinas" prefWidth="60"/>
+        <ToggleButton text="2" toggleGroup="$grupoMaquinas" prefWidth="60"/>
+        <ToggleButton text="3" toggleGroup="$grupoMaquinas" prefWidth="60"/>
+    </HBox>
+    <Button fx:id="botonJugar" text="Iniciar juego" onAction="#alJugar" defaultButton="true"/>
+    <Label text="2-8 y 10 suman su número · 9 no suma · J, Q, K restan 10 · A suma 1 o 10"/>
+</VBox>
