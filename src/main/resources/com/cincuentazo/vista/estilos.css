@@ -1,4 +1,4 @@
-.fondo { -fx-background-color: #14532d; }
+.fondo { -fx-background-color: #620000; }
 .label { -fx-text-fill: white; -fx-font-size: 14px; }
 .titulo { -fx-font-size: 48px; -fx-font-weight: bold; }
 .suma { -fx-font-size: 48px; -fx-font-weight: bold; }
@@ -18,7 +18,7 @@
 .jugable { -fx-border-color: #facc15; -fx-border-width: 4; -fx-cursor: hand; }
 
 .reverso, .mazo {
-    -fx-background-color: #1e3a8a; -fx-background-radius: 8;
+    -fx-background-color: #F1686C; -fx-background-radius: 8;
     -fx-border-color: white; -fx-border-radius: 8; -fx-border-width: 2;
 }
 .reverso { -fx-min-width: 34px; -fx-min-height: 50px; }
