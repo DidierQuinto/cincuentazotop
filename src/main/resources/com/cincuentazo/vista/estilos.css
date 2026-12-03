@@ -6,6 +6,69 @@
 .list-cell .label, .dialog-pane .label { -fx-text-fill: black; }
 .toggle-button:selected { -fx-base: #facc15; }
 
+/* Panel lateral del historial */
+.history-panel {
+    -fx-background-color: #090b10;
+    -fx-background-radius: 14;
+    -fx-border-color: #292d38;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+    -fx-pref-height: 460;
+}
+.history-kicker {
+    -fx-text-fill: #f0b54a;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-letter-spacing: 2px;
+}
+.history-title {
+    -fx-text-fill: #f7f7fa;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI Semibold";
+}
+.history-subtitle {
+    -fx-text-fill: #8f96a5;
+    -fx-font-size: 12px;
+    -fx-font-family: "Segoe UI";
+}
+.history-list {
+    -fx-background-color: #090b10;
+    -fx-background: #090b10;
+    -fx-control-inner-background: #090b10;
+    -fx-background-insets: 0;
+    -fx-padding: 6px 0 0 0;
+    -fx-border-color: transparent;
+}
+.history-list .list-cell {
+    -fx-background-color: #141720;
+    -fx-background-radius: 8;
+    -fx-text-fill: #e5e7eb;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-padding: 10px;
+    -fx-wrap-text: true;
+}
+.history-list .list-cell:empty {
+    -fx-background-color: transparent;
+}
+.history-list .list-cell:filled:hover {
+    -fx-background-color: #202532;
+}
+.history-list .list-cell:filled:selected {
+    -fx-background-color: #292d38;
+    -fx-text-fill: #ffffff;
+}
+.history-list .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+.history-list .scroll-bar:vertical .thumb {
+    -fx-background-color: #454b59;
+    -fx-background-radius: 6;
+}
+
 .carta {
     -fx-min-width: 80px; -fx-min-height: 112px;
     -fx-background-color: white; -fx-background-radius: 8;

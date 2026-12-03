@@ -39,7 +39,12 @@
         </VBox>
     </center>
     <right>
-        <ListView fx:id="historial" prefWidth="210" focusTraversable="false"/>
+        <VBox prefWidth="250" spacing="12" styleClass="history-panel">
+            <Label text="ACTIVIDAD" styleClass="history-kicker"/>
+            <Label text="Historial de la partida" styleClass="history-title" wrapText="true"/>
+            <Label text="Movimientos recientes" styleClass="history-subtitle"/>
+            <ListView fx:id="historial" styleClass="history-list" focusTraversable="false" VBox.vgrow="ALWAYS"/>
+        </VBox>
     </right>
     <bottom>
         <VBox alignment="CENTER" spacing="8">
