@@ -157,3 +157,27 @@
     -fx-border-color: transparent; -fx-border-width: 2; -fx-border-radius: 8;
 }
 .en-turno { -fx-border-color: #facc15; }
+
+.celebracion-tarjeta {
+    -fx-background-color: rgba(12, 15, 25, 0.94);
+    -fx-background-radius: 24;
+    -fx-border-color: #facc15;
+    -fx-border-radius: 24;
+    -fx-border-width: 3;
+    -fx-padding: 28 42 28 42;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 30, 0.35, 0, 8);
+}
+.celebracion-kicker {
+    -fx-text-fill: #facc15;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+.celebracion-nombre {
+    -fx-text-fill: white;
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+}
+.celebracion-subtitulo {
+    -fx-text-fill: #d1d5db;
+    -fx-font-size: 17px;
+}

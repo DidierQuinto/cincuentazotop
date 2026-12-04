@@ -8,6 +8,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Pane?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.cincuentazo.controlador.JuegoControlador" styleClass="fondo">
@@ -26,6 +28,7 @@
         </VBox>
     </top>
     <center>
+      <StackPane fx:id="contenedorCentro">
         <VBox alignment="CENTER" spacing="12">
             <HBox alignment="CENTER" spacing="32">
                 <Button fx:id="botonMazo" text="Mazo" onAction="#alRobar" styleClass="mazo"/>
@@ -37,6 +40,8 @@
             </HBox>
             <Label fx:id="etiquetaEstado" styleClass="estado"/>
         </VBox>
+        <Pane fx:id="capaCelebracion" mouseTransparent="true" pickOnBounds="false" visible="false"/>
+      </StackPane>
     </center>
     <right>
         <VBox prefWidth="250" spacing="12" styleClass="history-panel">

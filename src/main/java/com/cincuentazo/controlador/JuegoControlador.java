@@ -14,14 +14,20 @@ import com.cincuentazo.vista.CartaVista;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.animation.FadeTransition;
+import javafx.animation.ParallelTransition;
+import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
+import javafx.util.Duration;
 
 import java.util.List;
 import java.util.Optional;
@@ -37,12 +43,14 @@ public class JuegoControlador {
     @FXML private Label etiquetaEstado;
     @FXML private Label etiquetaTiempo;
     @FXML private ListView<String> historial;
+    @FXML private Pane capaCelebracion;
 
     private App app;
     private Juego juego;
     private HiloCronometro cronometro;
     private HiloTurnoMaquina hiloMaquina;
     private boolean cerrado;
+    private boolean celebracionMostrada;
 
     /**
      * Arranca la partida.
@@ -183,14 +191,65 @@ public class JuegoControlador {
     }
 
     private void terminar() {
+        if (celebracionMostrada) return;
+        celebracionMostrada = true;
         cronometro.interrupt();
-        String mensaje = "Ganador: " + juego.getGanador().getNombre();
+        String nombre = juego.getGanador().getNombre();
+        String mensaje = "¡" + nombre + " gana la partida!";
         etiquetaEstado.setText(mensaje);
         registrar(mensaje);
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION, mensaje, ButtonType.OK);
-        alerta.setTitle("Fin del juego");
-        alerta.setHeaderText("Fin del juego");
-        alerta.show();
+        mostrarCelebracion(nombre);
+    }
+
+    private void mostrarCelebracion(String nombre) {
+        capaCelebracion.getChildren().clear();
+        capaCelebracion.setVisible(true);
+        capaCelebracion.setMouseTransparent(false);
+
+        VBox tarjeta = new VBox(10);
+        tarjeta.setAlignment(Pos.CENTER);
+        tarjeta.setMaxWidth(420);
+        tarjeta.setMaxHeight(190);
+        tarjeta.getStyleClass().add("celebracion-tarjeta");
+        Label corona = new Label("🏆  ¡TENEMOS GANADOR!  🏆");
+        corona.getStyleClass().add("celebracion-kicker");
+        Label ganador = new Label(nombre);
+        ganador.getStyleClass().add("celebracion-nombre");
+        Label subtitulo = new Label("¡Victoria espectacular!");
+        subtitulo.getStyleClass().add("celebracion-subtitulo");
+        tarjeta.getChildren().addAll(corona, ganador, subtitulo);
+        capaCelebracion.getChildren().add(tarjeta);
+        tarjeta.layoutXProperty().bind(capaCelebracion.widthProperty().subtract(tarjeta.widthProperty()).divide(2));
+        tarjeta.layoutYProperty().bind(capaCelebracion.heightProperty().subtract(tarjeta.heightProperty()).divide(2));
+
+        ScaleTransition entrada = new ScaleTransition(Duration.millis(650), tarjeta);
+        entrada.setFromX(0.35);
+        entrada.setFromY(0.35);
+        entrada.setToX(1);
+        entrada.setToY(1);
+        entrada.setInterpolator(javafx.animation.Interpolator.EASE_OUT);
+        FadeTransition aparecer = new FadeTransition(Duration.millis(450), tarjeta);
+        aparecer.setFromValue(0);
+        aparecer.setToValue(1);
+        new ParallelTransition(entrada, aparecer).play();
+
+        Color[] colores = {Color.GOLD, Color.HOTPINK, Color.DEEPSKYBLUE, Color.LIMEGREEN,
+                Color.ORANGE, Color.MEDIUMPURPLE, Color.WHITE};
+        for (int i = 0; i < 90; i++) {
+            Circle particula = new Circle(3 + Math.random() * 5, colores[i % colores.length]);
+            particula.setCenterX(Math.random() * 700);
+            particula.setCenterY(-12 - Math.random() * 100);
+            capaCelebracion.getChildren().add(particula);
+            TranslateTransition caer = new TranslateTransition(Duration.millis(1600 + Math.random() * 1500), particula);
+            caer.setByY(500 + Math.random() * 250);
+            caer.setByX(-100 + Math.random() * 200);
+            caer.setDelay(Duration.millis(Math.random() * 500));
+            FadeTransition desvanecer = new FadeTransition(Duration.millis(700), particula);
+            desvanecer.setFromValue(1);
+            desvanecer.setToValue(0);
+            desvanecer.setDelay(Duration.millis(1500));
+            new ParallelTransition(caer, desvanecer).play();
+        }
     }
 
     private void registrar(String texto) {
