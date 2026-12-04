@@ -64,7 +64,7 @@ class JuegoTest {
 
         assertTrue(juego.getJugadores().get(0).estaEliminado());
         assertEquals(Fase.TERMINADO, juego.getFase());
-        assertEquals("Máquina 1", juego.getGanador().getNombre());
+        assertEquals("Luna", juego.getGanador().getNombre());
         assertEquals(4, juego.getCartasEnMazo()); // cartas del eliminado
     }
 

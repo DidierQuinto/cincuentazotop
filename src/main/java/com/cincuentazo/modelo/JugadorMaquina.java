@@ -6,11 +6,13 @@ import java.util.Optional;
 /** Jugador controlado por la computadora. */
 public class JugadorMaquina extends Jugador {
 
+    private static final String[] NOMBRES = {"Jhonathan", "Tadeo", "Laura"};
+
     /**
      * @param numero número que identifica a la máquina
      */
     public JugadorMaquina(int numero) {
-        super("Máquina " + numero);
+        super(NOMBRES[numero - 1]);
     }
 
     @Override
